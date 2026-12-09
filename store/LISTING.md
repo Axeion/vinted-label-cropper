@@ -1,6 +1,6 @@
 # Chrome Web Store listing: copy and paste
 
-Upload file: `store/4x6-label-cropper-for-vinted-<version>.zip` (build it with `store/build-zip.ps1`).
+Upload file: `store/4x6-label-cropper-for-vinted-<version>.zip` (build it with `powershell -ExecutionPolicy Bypass -File store\build-zip.ps1`).
 
 ## Store listing tab
 
