@@ -1,10 +1,11 @@
-# Vinted 4x6 Label Cropper
+# 4x6 Label Cropper for Vinted
 
 A Chrome extension that takes a Vinted shipping label PDF (Letter or A4), finds the label on the page, and turns it into a 4×6 in PDF for a thermal printer such as the Rongta RP425.
 
 - Runs entirely in your browser. Nothing is uploaded.
 - The output is vector. Barcodes stay sharp because the original page is cropped, not screenshotted.
 - Landscape labels are turned to portrait automatically.
+- Not affiliated with Vinted. [Privacy policy](https://axeion.github.io/vinted-label-cropper/).
 
 ## Install (2 minutes)
 
