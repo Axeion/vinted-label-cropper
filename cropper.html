@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>4x6 Label Cropper</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="cropper.css">
+</head>
+<body>
+  <header>
+    <h1>4×6 Label Cropper</h1>
+    <span id="status" role="status"></span>
+    <label class="btn ghost">Open PDF…<input id="fileInput" type="file" accept="application/pdf,.pdf" hidden></label>
+  </header>
+
+  <section id="drop" class="drop">
+    <div class="drop-inner">
+      <p class="big">Drop your Vinted label PDF here</p>
+      <p>or <label class="link">choose a file<input id="fileInput2" type="file" accept="application/pdf,.pdf" hidden></label></p>
+      <p id="dropMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <main id="editor" hidden>
+    <section class="pane source">
+      <div class="pane-head">
+        <h2>Label page</h2>
+        <span class="hint">Drag the box to move it. Drag its edges or corners to resize it. Drag anywhere else to draw a new box.</span>
+        <span id="pager" hidden>
+          <button id="prevPage" class="btn small">‹</button>
+          <span id="pageInfo"></span>
+          <button id="nextPage" class="btn small">›</button>
+        </span>
+      </div>
+      <div id="srcArea">
+        <div id="srcWrap">
+          <canvas id="srcCanvas"></canvas>
+          <div id="cropBox">
+            <i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i>
+            <i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="pane output">
+      <div class="pane-head"><h2>4×6 label</h2></div>
+      <div class="preview-wrap"><canvas id="preview"></canvas></div>
+
+      <button id="printBtn" class="btn primary big-btn">Print label</button>
+      <button id="downloadBtn" class="btn">Download 4×6 PDF</button>
+
+      <div class="controls">
+        <button id="rotateBtn" class="btn small">↻ Rotate</button>
+        <button id="detectBtn" class="btn small">Auto-detect again</button>
+        <label class="check"><input id="fitChk" type="checkbox" checked> Scale to fill 4×6</label>
+        <label class="check"><input id="rememberChk" type="checkbox"> Always use this crop for <span id="layoutName">this page size</span></label>
+        <label class="check"><input id="autoOpenChk" type="checkbox"> Open this page automatically when I download a Vinted label</label>
+      </div>
+
+      <details class="tips">
+        <summary>Printer settings (Rongta RP425)</summary>
+        <ol>
+          <li>Printer: <b>Rongta RP425</b></li>
+          <li>More settings → Paper size: <b>4×6</b> (or 100×150 mm)</li>
+          <li>Margins: <b>None</b>. Scale: <b>Actual size</b> (or Default)</li>
+        </ol>
+        <p>If 4×6 isn't in the list, add it in Windows: Printers &amp; scanners → Rongta RP425 → Printing preferences → paper size 101.6 × 152.4 mm.</p>
+      </details>
+    </aside>
+  </main>
+
+  <iframe id="printFrame" title="print"></iframe>
+  <script type="module" src="cropper.js"></script>
+</body>
+</html>

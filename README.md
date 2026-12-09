@@ -1,0 +1,51 @@
+# Vinted 4x6 Label Cropper
+
+A Chrome extension that takes a Vinted shipping label PDF (Letter or A4), finds the label on the page, and turns it into a 4×6 in PDF for a thermal printer such as the Rongta RP425.
+
+- Runs entirely in your browser. Nothing is uploaded.
+- The output is vector. Barcodes stay sharp because the original page is cropped, not screenshotted.
+- Landscape labels are turned to portrait automatically.
+
+## Install (2 minutes)
+
+1. Open `chrome://extensions`
+2. Turn on **Developer mode** (top right)
+3. Click **Load unpacked** and pick this folder
+4. Optional: click **Details** on the extension, then turn on **Allow access to file URLs**. This lets it open the label straight from your Downloads folder.
+5. Pin the extension (puzzle icon → pin)
+
+## Use
+
+Any of these opens the cropper:
+
+- **Download a label from Vinted.** The cropper opens automatically.
+- **Label open in a tab?** Click the extension's toolbar icon.
+- **Right-click a label link** → *Crop label to 4x6*.
+- **Have the file?** Click the icon on any page and drop the PDF in.
+
+Then:
+
+1. Check the red box. Drag it, or its edges, if it missed anything.
+2. Click **Print label** (Ctrl+P also works).
+
+Tick **Always use this crop for Letter pages** if auto-detect keeps missing on one layout. It will reuse your box from then on.
+
+## Rongta RP425 print settings
+
+In the Chrome print dialog:
+
+| Setting | Value |
+| --- | --- |
+| Destination | Rongta RP425 |
+| Paper size (More settings) | 4×6 / 100×150 mm |
+| Margins | None |
+| Scale | Actual size (or Default) |
+
+If 4×6 is not listed: Windows Settings → Printers & scanners → Rongta RP425 → Printing preferences → set the paper size to 101.6 × 152.4 mm (add it as a custom size if needed).
+
+## Files
+
+- `background.js`: toolbar button, right-click menu, auto-open on Vinted downloads
+- `cropper.html/.css/.js`: the crop editor and the PDF output
+- `detect.js`: finds the label on the page
+- `lib/`: pdf.js 4.10.38 (Apache-2.0) and pdf-lib 1.17.1 (MIT)
