@@ -109,10 +109,34 @@ async function loadFromParams() {
   if (p.get('fromTab') && lastErr?.message === 'not a PDF') {
     return showDrop('');
   }
-  const fileHint = sources.some((s) => s.startsWith('file:'))
-    ? ' To open saved PDFs automatically, turn on "Allow access to file URLs" for this extension in chrome://extensions.'
-    : '';
-  showDrop(`Couldn't open that label automatically (${lastErr?.message || 'unknown error'}). Drop the PDF here instead.${fileHint}`);
+  const triedFile = sources.some((s) => s.startsWith('file:'));
+  const noFileAccess = triedFile && !(await fileAccessAllowed());
+  if (noFileAccess) {
+    showDrop('The label downloaded, but this extension isn\'t allowed to read files yet. ' +
+      'Click the button below, turn on "Allow access to file URLs", then download the label again. ' +
+      'For now, drop the PDF here.');
+    $('fileAccessBtn').hidden = false;
+    return;
+  }
+  showDrop(`Couldn't open that label automatically (${lastErr?.message || 'unknown error'}). Drop the PDF here instead.`);
+}
+
+async function fileAccessAllowed() {
+  try { return await chrome.extension.isAllowedFileSchemeAccess(); } catch { return true; }
+}
+
+async function showAutoInfo() {
+  const last = await store.get('lastAuto', null);
+  let text = 'Auto-open: nothing from Vinted seen yet. After you reload the extension, download a label to test it.';
+  if (last) {
+    const mins = Math.round((Date.now() - last.time) / 60000);
+    const when = mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : new Date(last.time).toLocaleString();
+    text = `Last auto-open check (${when}): ${last.opened ? 'opened' : 'skipped'}. ${last.reason}.`;
+  }
+  if (!(await fileAccessAllowed())) {
+    text += ' "Allow access to file URLs" is off, so labels that only exist as a download can\'t be read.';
+  }
+  document.querySelectorAll('.autoInfo').forEach((el) => { el.textContent = text; });
 }
 
 async function loadFile(file) {
@@ -463,6 +487,8 @@ function setup() {
 
   store.get('autoOpen', true).then((v) => { $('autoOpenChk').checked = v; });
   $('autoOpenChk').onchange = (e) => store.set('autoOpen', e.target.checked);
+  $('fileAccessBtn').onclick = () => chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+  showAutoInfo();
 
   // Ctrl+P prints the label, not this page.
   window.addEventListener('keydown', (e) => {

@@ -18,7 +18,7 @@ A Chrome extension that takes a Vinted shipping label PDF (Letter or A4), finds 
 
 Any of these opens the cropper:
 
-- **Download a label from Vinted.** The cropper opens automatically.
+- **Download or open a label from Vinted.** The cropper opens automatically. The line under the auto-open checkbox says what happened last time, if it didn't open.
 - **Label open in a tab?** Click the extension's toolbar icon.
 - **Right-click a label link** → *Crop label to 4x6*.
 - **Have the file?** Click the icon on any page and drop the PDF in.
