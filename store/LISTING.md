@@ -24,12 +24,15 @@ HOW IT WORKS
 2. Check the red box around the label. Drag it if you want to change it.
 3. Click Print label.
 
+Want a thank-you note in the parcel? Tick "Add a thank-you card" and the card prints right after the label.
+
 FEATURES
 • Finds the label automatically and leaves out instructions, cut lines and receipts
 • Turns sideways labels upright to fit 4x6
 • Sharp barcodes: the label is cut from the original PDF, not turned into a blurry image
 • Works with Letter and A4 label pages
 • Remembers your crop for a page size if you want it to
+• Optional 4x6 thank-you card, sincere or funny, printed right after the label with your shop name
 • Also works from the toolbar button, a right-click on a label link, or by dropping a PDF file in
 
 PRIVATE BY DESIGN
@@ -63,7 +66,7 @@ Crops shipping label PDFs, such as Vinted labels, down to a 4x6 inch PDF for pri
 | --- | --- |
 | contextMenus | Adds a "Crop label to 4x6" item to the right-click menu on links, so the user can crop a label straight from its link. |
 | downloads | Notices when a shipping label PDF from Vinted finishes downloading, so the cropper can open it automatically. The extension only reads the download's web address, file name and file type. |
-| storage | Saves the user's settings (auto-open on or off, scaling) and any crop boxes they choose to remember, on their own computer only. |
+| storage | Saves the user's settings (auto-open on or off, scaling, thank-you card wording) and any crop boxes they choose to remember, on their own computer only. |
 | webRequest | Notices when a Vinted shipping label PDF opens in a browser tab instead of downloading, so the cropper can open it automatically. Only the response's Content-Type header is checked. Nothing is changed or blocked. |
 | Host permission (<all_urls>) | Label PDFs are served from many different domains (Vinted and the shipping carriers), so the extension needs permission to load the label PDF from whatever address it came from. It only loads the label PDF itself, and only when a label is being cropped. |
 

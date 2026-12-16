@@ -1,6 +1,7 @@
 import * as pdfjsLib from './lib/pdf.min.mjs';
 import { PDFDocument, degrees } from './lib/pdf-lib.esm.min.js';
 import { detectLabel } from './detect.js';
+import { addCard, PRESETS, DEFAULT_CARD, presetFields } from './card.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./lib/pdf.worker.min.mjs', import.meta.url).href;
 
@@ -24,6 +25,7 @@ const state = {
   fit: true,
   outBytes: null,
   dispScale: 1,    // CSS px per point in the editor
+  card: { ...DEFAULT_CARD }, // thank-you card settings
 };
 
 // ---------- storage ----------
@@ -386,11 +388,38 @@ async function buildRaster() {
   return out.save();
 }
 
-async function buildOutput() {
+async function buildLabel() {
   if (state.lib) {
     try { return await buildVector(); } catch (e) { console.warn('Vector crop failed, using image mode', e); }
   }
   return buildRaster();
+}
+
+// The label, plus the thank-you card as page 2 when it is switched on.
+async function buildOutput() {
+  const label = await buildLabel();
+  if (!state.card.on) return label;
+  const doc = await PDFDocument.load(label);
+  await addCard(doc, state.card);
+  return doc.save();
+}
+
+async function buildCardOnly() {
+  const doc = await PDFDocument.create();
+  await addCard(doc, state.card);
+  return doc.save();
+}
+
+async function renderPage(doc, n, canvas) {
+  const page = await doc.getPage(n);
+  const dpr = window.devicePixelRatio || 1;
+  const vp = page.getViewport({ scale: (240 / OUT_W) * dpr });
+  canvas.width = Math.round(vp.width);
+  canvas.height = Math.round(vp.height);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
 }
 
 let previewTimer = 0;
@@ -408,16 +437,8 @@ async function refreshPreview() {
     if (token !== previewToken) return;
     state.outBytes = bytes;
     const doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
-    const page = await doc.getPage(1);
-    const canvas = $('preview');
-    const dpr = window.devicePixelRatio || 1;
-    const vp = page.getViewport({ scale: (240 / OUT_W) * dpr });
-    canvas.width = Math.round(vp.width);
-    canvas.height = Math.round(vp.height);
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    await renderPage(doc, 1, $('preview'));
+    if (state.card.on && doc.numPages > 1) await renderPage(doc, doc.numPages, $('cardPreview'));
     doc.destroy();
     if (token === previewToken) setButtons(true);
   } catch (e) {
@@ -431,13 +452,17 @@ function setButtons(on) {
   $('downloadBtn').disabled = !on;
 }
 
-function outUrl() {
-  return URL.createObjectURL(new Blob([state.outBytes], { type: 'application/pdf' }));
+function outUrl(bytes = state.outBytes) {
+  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
 }
 
 function printLabel() {
   if (!state.outBytes) return;
-  const url = outUrl();
+  printBytes(state.outBytes);
+}
+
+function printBytes(bytes) {
+  const url = outUrl(bytes);
   const frame = $('printFrame');
   frame.onload = () => {
     setTimeout(() => {
@@ -458,6 +483,48 @@ function downloadLabel() {
   a.href = outUrl();
   a.download = `${state.name}-4x6.pdf`;
   a.click();
+}
+
+// ---------- thank-you card ----------
+const CARD_FIELDS = { cardShop: 'shop', cardTitle: 'title', cardMsg: 'msg', cardItems: 'items', cardSign: 'sign', cardReview: 'review' };
+
+function fillCard() {
+  const c = state.card;
+  $('cardChk').checked = c.on;
+  $('cardFields').hidden = !c.on;
+  $('cardPreset').value = c.preset;
+  for (const [id, key] of Object.entries(CARD_FIELDS)) $(id).value = c[key] ?? '';
+  $('cardItemsFld').hidden = c.design !== 'receipt';
+  $('printBtn').textContent = c.on ? 'Print label + card' : 'Print label';
+}
+
+let cardSaveTimer = 0;
+function cardChanged() {
+  clearTimeout(cardSaveTimer);
+  cardSaveTimer = setTimeout(() => store.set('card', state.card), 300);
+  if (state.page) schedulePreview(250);
+}
+
+async function setupCard() {
+  const groups = [...new Set(PRESETS.map((p) => p.group))];
+  for (const g of groups) {
+    const og = document.createElement('optgroup');
+    og.label = g;
+    for (const p of PRESETS.filter((x) => x.group === g)) og.append(new Option(p.name, p.id));
+    $('cardPreset').append(og);
+  }
+  state.card = { ...DEFAULT_CARD, ...(await store.get('card', {})) };
+  fillCard();
+
+  $('cardChk').onchange = (e) => { state.card.on = e.target.checked; fillCard(); cardChanged(); };
+  $('cardPreset').onchange = (e) => { Object.assign(state.card, presetFields(e.target.value)); fillCard(); cardChanged(); };
+  $('cardResetBtn').onclick = () => { Object.assign(state.card, presetFields(state.card.preset)); fillCard(); cardChanged(); };
+  for (const [id, key] of Object.entries(CARD_FIELDS)) {
+    $(id).addEventListener('input', (e) => { state.card[key] = e.target.value; cardChanged(); });
+  }
+  $('cardOnlyBtn').onclick = async () => {
+    try { printBytes(await buildCardOnly()); } catch (e) { setStatus(`Couldn't build the card: ${e.message}`, true); }
+  };
 }
 
 // ---------- wiring ----------
@@ -511,4 +578,4 @@ function setup() {
 globalThis.__cropper = state; // for debugging in DevTools
 
 setup();
-loadFromParams();
+setupCard().finally(loadFromParams);

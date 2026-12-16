@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "4x6 Label Cropper for Vinted",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Crops Vinted shipping label PDFs to 4x6 for thermal label printers. Runs in your browser. Not affiliated with Vinted.",
   "action": {
     "default_title": "Crop this label to 4x6",

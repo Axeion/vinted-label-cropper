@@ -82,4 +82,19 @@ main { flex: 1; display: flex; gap: 16px; padding: 16px; min-height: 0; }
 .tips summary { cursor: pointer; color: var(--ink); }
 .tips ol { padding-left: 18px; margin: 8px 0; }
 
+.card-opts { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.card-opts > .hint { margin: 0 0 0 24px; }
+.check.strong { font-weight: 600; font-size: 14px; }
+#cardFields { display: flex; flex-direction: column; gap: 10px; }
+#cardPreview { width: 240px; height: 360px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.fld { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.fld .hint { font-weight: 400; }
+.fld input, .fld select, .fld textarea {
+  font: inherit; font-size: 14px; font-weight: 400; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%;
+}
+.fld textarea { resize: vertical; line-height: 1.4; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+
 #printFrame { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; visibility: hidden; }

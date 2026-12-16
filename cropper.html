@@ -61,6 +61,33 @@
         <p class="autoInfo hint"></p>
       </div>
 
+      <section class="card-opts">
+        <label class="check strong"><input id="cardChk" type="checkbox"> Add a thank-you card after the label</label>
+        <p class="hint">It prints as page 2 of the same PDF, straight after the label.</p>
+        <div id="cardFields" hidden>
+          <div class="preview-wrap"><canvas id="cardPreview"></canvas></div>
+          <label class="fld">Card
+            <select id="cardPreset"></select>
+          </label>
+          <label class="fld">Shop name <span class="hint">(printed under the sign-off)</span>
+            <input id="cardShop" placeholder="Your shop name" maxlength="60">
+          </label>
+          <label class="fld">Headline<input id="cardTitle" maxlength="60"></label>
+          <label class="fld">Message<textarea id="cardMsg" rows="4" maxlength="400"></textarea></label>
+          <label class="fld" id="cardItemsFld">Receipt lines <span class="hint">(item = value, one per line; a line starting TOTAL prints large)</span>
+            <textarea id="cardItems" rows="6" maxlength="600"></textarea>
+          </label>
+          <label class="fld">Sign-off<input id="cardSign" maxlength="60"></label>
+          <label class="fld">Review request <span class="hint">(leave blank to hide)</span>
+            <input id="cardReview" maxlength="90">
+          </label>
+          <div class="row">
+            <button id="cardOnlyBtn" class="btn small">Print card only</button>
+            <button id="cardResetBtn" class="btn small">Reset wording</button>
+          </div>
+        </div>
+      </section>
+
       <details class="tips">
         <summary>Printer settings (Rongta RP425)</summary>
         <ol>

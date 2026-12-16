@@ -31,6 +31,15 @@ Then:
 
 Tick **Always use this crop for Letter pages** if auto-detect keeps missing on one layout. It will reuse your box from then on.
 
+## Thank-you card
+
+Tick **Add a thank-you card after the label** under the preview. The PDF gets a second 4×6 page, so one print job gives you the label and then a card to drop in the parcel.
+
+- 7 cards: 3 sincere (classic, "Thanks for shopping small" postcard, big THANK YOU) and 4 funny (order receipt, "Adopted!", "Pre-loved, now yours", "Greetings from my wardrobe").
+- Add your shop name, and edit the headline, message, sign-off and review request. Your wording is remembered.
+- **Print card only** prints just the card.
+- Text is drawn with the PDF's built-in fonts, so it stays sharp on a thermal printer. Those fonts cover Western European letters only, so emoji print as `?`.
+
 ## Rongta RP425 print settings
 
 In the Chrome print dialog:
@@ -49,4 +58,5 @@ If 4×6 is not listed: Windows Settings → Printers & scanners → Rongta RP425
 - `background.js`: toolbar button, right-click menu, auto-open on Vinted downloads
 - `cropper.html/.css/.js`: the crop editor and the PDF output
 - `detect.js`: finds the label on the page
+- `card.js`: draws the optional thank-you card page
 - `lib/`: pdf.js 4.10.38 (Apache-2.0) and pdf-lib 1.17.1 (MIT)
